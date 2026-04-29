@@ -1,0 +1,10 @@
+<header class="header">
+    <div class="logo">NoteApp</div>
+
+    <nav class="actions">
+        <button class="btn primary" (click)="openModal()">Add New Note</button>
+        <button class="btn outline" (click)="onLogout()">Logout</button>
+    </nav>
+</header>
+<app-note-modal [visible]="showModal" (close)="closeModal()" (save)="createNote($event)">
+</app-note-modal>

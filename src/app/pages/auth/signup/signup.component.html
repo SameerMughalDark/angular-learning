@@ -1,0 +1,33 @@
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h2>Create Account</h2>
+
+        <form [formGroup]="myForm" (ngSubmit)="signupFrom()">
+
+            <!-- Name -->
+            <input type="text" placeholder="Name" formControlName="name" />
+            <div *ngIf="myForm.get('name')?.touched && myForm.get('name')?.invalid">
+                <small *ngIf="myForm.get('name')?.errors?.['required']">Name is required</small>
+                <small *ngIf="myForm.get('name')?.errors?.['minlength']">Minimum 3 characters</small>
+            </div>
+
+            <!-- Email -->
+            <input type="email" placeholder="Email" formControlName="email" />
+            <div *ngIf="myForm.get('email')?.touched && myForm.get('email')?.invalid">
+                <small *ngIf="myForm.get('email')?.errors?.['required']">Email is required</small>
+                <small *ngIf="myForm.get('email')?.errors?.['email']">Invalid email</small>
+            </div>
+
+            <!-- Password -->
+            <input type="password" placeholder="Password" formControlName="password" />
+            <div *ngIf="myForm.get('password')?.touched && myForm.get('password')?.invalid">
+                <small *ngIf="myForm.get('password')?.errors?.['required']">Password is required</small>
+                <small *ngIf="myForm.get('password')?.errors?.['minlength']">Minimum 6 characters</small>
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p>Already have an account? <a routerLink="/login">Login</a></p>
+    </div>
+</div>

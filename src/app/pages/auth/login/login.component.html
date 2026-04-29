@@ -1,0 +1,19 @@
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h2>Login</h2>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+            <input type="email" placeholder="Email" formControlName="email" />
+            <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="error"><small>Email
+                    is required and must be a valid email address</small></div>
+            <input type="password" placeholder="Password" formControlName="password" />
+            <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="error">
+                <small>Password is required and must be at least 6 characters long</small>
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p>Don't have an account? <a routerLink="/signup">Register</a></p>
+    </div>
+</div>

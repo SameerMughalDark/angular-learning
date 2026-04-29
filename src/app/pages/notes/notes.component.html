@@ -1,0 +1,49 @@
+<div class="page">
+
+    <div class="grid" *ngIf="posts.length > 0">
+
+        <div class="post-card" *ngFor="let post of posts">
+
+            <div class="card-header">
+
+                <div class="user-info">
+
+                    <div class="avatar">
+                        {{ post?.user?.name?.charAt(0) ?? '?' }}
+                    </div>
+
+                    <div>
+                        <h3>{{ post?.user?.name ?? 'Unknown' }}</h3>
+                        <p>{{ post?.user?.email ?? '' }}</p>
+                    </div>
+
+                </div>
+
+                <!-- Actions (right corner) -->
+                <div class="actions">
+                    <button class="edit" (click)="openEditModal(post)">Edit</button>
+                    <button class="delete" (click)="openDeleteDialog(post._id)">Delete</button>
+                </div>
+
+            </div>
+
+            <div class="post-body">
+                <h2>{{ post?.title }}</h2>
+                <p>{{ post?.content }}</p>
+            </div>
+
+            <div class="post-footer">
+                {{ post?.createdAt | date:'medium' }}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<app-confirm-dialog *ngIf="showDialog" [title]="'Delete Note'" [message]="'Do you really want to delete this note?'"
+    [actionBtnName]="'Delete'" (confirm)="deleteNote()" (cancel)="closeDialog()">
+</app-confirm-dialog>
+<app-note-modal [visible]="showModal" [mode]="mode" [note]="selectedNote" (close)="closeModal()"
+    (save)="handleSave($event)">
+</app-note-modal>

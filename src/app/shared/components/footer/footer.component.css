@@ -1,0 +1,22 @@
+.footer {
+  background: #111;
+  color: #fff;
+  padding: 20px;
+  margin-top: auto;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.links a {
+  color: #fff;
+  margin-left: 12px;
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
